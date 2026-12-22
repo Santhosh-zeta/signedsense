@@ -13,4 +13,4 @@ python3 -m http.server -d web 8000
 # open http://localhost:8000
 ```
 
-The Web verifier workflow publishes the page with GitHub Pages on every push to `main`.
+The page is hosted on Vercel and redeploys on every push to `main`; `vercel.json` sets a strict Content Security Policy and other security headers. The Web verifier workflow runs its tests.

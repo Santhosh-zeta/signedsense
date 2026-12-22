@@ -9,7 +9,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-0b5d4b.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/github/issues/Santhosh-zeta/signedsense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue)
 
-[Try the verifier in your browser](https://santhosh-zeta.github.io/signedsense/) · [Specification](docs/SPEC.md) · [Threat model](docs/THREAT_MODEL.md) · [Hardware](docs/HARDWARE.md) · [Contributing](CONTRIBUTING.md)
+[Try the verifier in your browser](https://signedsense.vercel.app) · [Specification](docs/SPEC.md) · [Threat model](docs/THREAT_MODEL.md) · [Hardware](docs/HARDWARE.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -67,7 +67,7 @@ PHC fridge 2: 288 verified record(s), boot 3.0 to 4.137, 2026-12-01T00:00:00+00:
 FAIL: 1 error(s); do not trust this log
 ```
 
-Or drop the log into the [browser verifier](https://santhosh-zeta.github.io/signedsense/). It runs entirely on the page; nothing is uploaded.
+Or drop the log into the [browser verifier](https://signedsense.vercel.app). It runs entirely on the page; nothing is uploaded.
 
 ### Sign on an ESP32
 
