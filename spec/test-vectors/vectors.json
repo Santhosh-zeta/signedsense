@@ -1,0 +1,334 @@
+{
+  "format": "SignedSense test vectors",
+  "spec_version": 1,
+  "warning": "The private key below is public. Never use it on a device.",
+  "domain": "5369676e656453656e7365207265636f726420763100",
+  "key": {
+    "private_scalar": "ab0a44b863db511709e4fbd82593e7538c7a40cd9c8062b823c1ce3b893ecbf8",
+    "public_key": "04cf55f52bb7556cfb1da8ae7b0d11a18182ad3a0fe652baff0832c59dd7c15e74b4b90f0c8351d49caf8d20a9e714c96df93f371c42cccff9dfac6db211df1023",
+    "key_id": "180e15136e263808",
+    "fingerprint": "180e15136e263808a208ccc556bbedcab24d89f1635d6263acdfb5eb7c8bec01"
+  },
+  "records": [
+    {
+      "name": "genesis",
+      "note": "first record of a new device: CHAIN_START, BOOT_START, zero prev",
+      "fields": {
+        "key_id": "180e15136e263808",
+        "boot": 1,
+        "seq": 0,
+        "time_ms": 1764547200000,
+        "flags": 7,
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "readings": [
+          {
+            "channel": 0,
+            "quantity": 1,
+            "exponent": -2,
+            "mantissa": 450
+          }
+        ]
+      },
+      "body": "53530101180e15136e26380800000001000000000000019ad7358400070100000000000000000000000000000000000000000000000000000000000000000001fe00000001c2",
+      "digest": "2f39bdf1d7a85b7eda82807fda823f3c0aac84041b85555336b8c1148260e613",
+      "record": "53530101180e15136e26380800000001000000000000019ad7358400070100000000000000000000000000000000000000000000000000000000000000000001fe00000001c2ed5ec3de69abe010e274e5c10c8fd64bea2ad584298d0c282058a1e727d9052e0c0c4df7c8d45c7f1d2507f3f307d4cdf71b73736ea0e70dd2d950346fafd5dc",
+      "line": "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw="
+    },
+    {
+      "name": "second",
+      "note": "second record, linked to the first",
+      "fields": {
+        "key_id": "180e15136e263808",
+        "boot": 1,
+        "seq": 1,
+        "time_ms": 1764547500000,
+        "flags": 1,
+        "prev": "2f39bdf1d7a85b7eda82807fda823f3c0aac84041b85555336b8c1148260e613",
+        "readings": [
+          {
+            "channel": 0,
+            "quantity": 1,
+            "exponent": -2,
+            "mantissa": 451
+          }
+        ]
+      },
+      "body": "53530101180e15136e26380800000001000000010000019ad73a17e001012f39bdf1d7a85b7eda82807fda823f3c0aac84041b85555336b8c1148260e6130001fe00000001c3",
+      "digest": "c5622b355848d79a35b45a924df4c8bf2e9e56e1fa446d926502955c4a76c5b8",
+      "record": "53530101180e15136e26380800000001000000010000019ad73a17e001012f39bdf1d7a85b7eda82807fda823f3c0aac84041b85555336b8c1148260e6130001fe00000001c3bdcb9178f4e6258a35abcc3fe3c19456a305629cd2aed12acf98d9951ad0de8e2feca1900d9217c6fd55678bedf06f3c0d7a4f80a89a51b64e6c42c6608a0ed1",
+      "line": "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE="
+    },
+    {
+      "name": "new_boot",
+      "note": "first record after a restart: BOOT_START, chained to the last record of boot 1",
+      "fields": {
+        "key_id": "180e15136e263808",
+        "boot": 2,
+        "seq": 0,
+        "time_ms": 1764548700000,
+        "flags": 3,
+        "prev": "bfb76f67535c551aab9f3e7f4fec3c04b3faee37ee21a1656ba592f28c15de19",
+        "readings": [
+          {
+            "channel": 0,
+            "quantity": 1,
+            "exponent": -2,
+            "mantissa": 470
+          }
+        ]
+      },
+      "body": "53530101180e15136e26380800000002000000000000019ad74c67600301bfb76f67535c551aab9f3e7f4fec3c04b3faee37ee21a1656ba592f28c15de190001fe00000001d6",
+      "digest": "c46d3e2834305cfa2656ba91a900a3cc3996a328eab2919f35ccc69083de8213",
+      "record": "53530101180e15136e26380800000002000000000000019ad74c67600301bfb76f67535c551aab9f3e7f4fec3c04b3faee37ee21a1656ba592f28c15de190001fe00000001d68e83f1dc3ba3af480d1b339401f8c82e44bedc2e96b9e222b0ae5c578e238b2d18bc82df4f73765f5fa13beef53c5ff98cfd6763a5f69b696edede70122dcfc4",
+      "line": "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q="
+    },
+    {
+      "name": "edge_values",
+      "note": "extreme field values, unsynced, sensor fault",
+      "fields": {
+        "key_id": "180e15136e263808",
+        "boot": 7,
+        "seq": 42,
+        "time_ms": -1,
+        "flags": 8,
+        "prev": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "readings": [
+          {
+            "channel": 0,
+            "quantity": 1,
+            "exponent": -3,
+            "mantissa": -18250
+          },
+          {
+            "channel": 1,
+            "quantity": 2,
+            "exponent": -1,
+            "mantissa": 655
+          },
+          {
+            "channel": 2,
+            "quantity": 3,
+            "exponent": 0,
+            "mantissa": 101325
+          },
+          {
+            "channel": 3,
+            "quantity": 7,
+            "exponent": 0,
+            "mantissa": 1
+          },
+          {
+            "channel": 255,
+            "quantity": 200,
+            "exponent": 127,
+            "mantissa": -2147483648
+          },
+          {
+            "channel": 4,
+            "quantity": 0,
+            "exponent": -128,
+            "mantissa": 2147483647
+          }
+        ]
+      },
+      "body": "53530101180e15136e263808000000070000002affffffffffffffff0806000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0001fd00ffffb8b60102ff000000028f0203000000018bcd0307000000000001ffc87f0080000000040080007fffffff",
+      "digest": "a9f5637b84f613a34214cb920c0607b87a24ed3faa3303f087ad539cf792c212",
+      "record": "53530101180e15136e263808000000070000002affffffffffffffff0806000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0001fd00ffffb8b60102ff000000028f0203000000018bcd0307000000000001ffc87f0080000000040080007fffffff2ee43592a8b154c5c96f0635d32b4e0fd3c09d423aba6475f4a2cfc1c33c51fa0da46a828685619dd57b0e60675878ac32b85f9e073498096218fdc3188e5d0b",
+      "line": "ss1:U1MBARgOFRNuJjgIAAAABwAAACr//////////wgGAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8AAf0A//+4tgEC/wAAAAKPAgMAAAABi80DBwAAAAAAAf/IfwCAAAAABACAAH////8u5DWSqLFUxclvBjXTK04P08CdQjq6ZHX0os/BwzxR+g2kaoKGhWGd1XsOYGdYeKwyuF+eBzSYCWIY/cMYjl0L"
+    }
+  ],
+  "logs": [
+    {
+      "name": "clean",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": true,
+      "codes": []
+    },
+    {
+      "name": "clean_reversed",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw="
+      ],
+      "expect_heads": [],
+      "passed": true,
+      "codes": []
+    },
+    {
+      "name": "edited_reading",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABLGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "bad_signature",
+        "missing_records"
+      ]
+    },
+    {
+      "name": "deleted_record",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "missing_records"
+      ]
+    },
+    {
+      "name": "deleted_end_of_boot",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "missing_records"
+      ]
+    },
+    {
+      "name": "deleted_start_of_boot",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "missing_records"
+      ]
+    },
+    {
+      "name": "cut_off_end",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q="
+      ],
+      "expect_heads": [
+        "a9d6da54d7f0ed3fa0b77e86257810eaeae642e0927c8fc95379b0df38fbc361"
+      ],
+      "passed": false,
+      "codes": [
+        "truncated"
+      ]
+    },
+    {
+      "name": "duplicate",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE="
+      ],
+      "expect_heads": [],
+      "passed": true,
+      "codes": [
+        "duplicate"
+      ]
+    },
+    {
+      "name": "starts_mid_chain",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw="
+      ],
+      "expect_heads": [],
+      "passed": true,
+      "codes": [
+        "starts_mid_chain"
+      ]
+    },
+    {
+      "name": "unknown_device",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw=",
+        "ss1:U1MBAWKeVTYG12CvAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAAAAfHjG1nd6bONpY/T3B/xyrQNM6Tqc6O+pjSyVuYEEFtAA4yzXqzJ5qp3ow3uvsEyXUzrpEdDk0cXVLn8pNnGwRQ="
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "unknown_key"
+      ]
+    },
+    {
+      "name": "garbage_line",
+      "lines": [
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAAAAAGa1zWEAAcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAABwu1ew95pq+AQ4nTlwQyP1kvqKtWEKY0MKCBYoecn2QUuDAxN98jUXH8dJQfz8wfUzfcbc3NuoOcN0tlQNG+v1dw=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAEAAAGa1zoX4AEBLzm98deoW37agoB/2oI/PAqshAQbhVVTNrjBFIJg5hMAAf4AAAABw73LkXj05iWKNavMP+PBlFajBWKc0q7RKs+Y2ZUa0N6OL+yhkA2SF8b9VWeL7fBvPA16T4ComlG2TmxCxmCKDtE=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAIAAAGa1z6rwAEBxWIrNVhI15o1tFqSTfTIvy6eVuH6RG2SZQKVXEp2xbgAAf4AAAABxGzmLORW54wKaP73QRpGeBSllfaTRZXgCcfYUWJuUfT6VHddck7IeVwbgTC7J37LjwST7l+X1INfk8AC628H4Sc=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAMAAAGa10M/oAEBUlw27wvVhoYqMWTyan5wXV0acBedrwaoz0Y1fZT5cUEAAf4AAAABxdtHHXe3ZWgUf4WGv2b5Xav38C6O3REWK3AI203juzlx26fnodU6EBDGkAbXwEi3qfis75liXLXuDpAk2q+TaI4=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAQAAAAQAAAGa10fTgAEBHTBxlQteQynhJBX2lyMA+lecnhFb0igl7sP2V+S0lLAAAf4AAAABxhzqXFsHpnDth5Mwz5mg2ohrW0NGQc4xl4HKCBk2jZvRITrSYRsEd0pZ3TkI96GktE8cqqpDMR3nMznpN6cYasU=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAAAAAGa10xnYAMBv7dvZ1NcVRqrnz5/T+w8BLP67jfuIaFla6WS8owV3hkAAf4AAAAB1o6D8dw7o69IDRszlAH4yC5EvtwulrniIrCuXFeOI4stGLyC309zdl9foTvu9Txf+Yz9Z2Ol9ptpbt7ecBItz8Q=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAEAAAGa11D7QAEBxG0+KDQwXPomVrqRqQCjzDmWoyjqspGfNczGkIPeghMAAf4AAAAB17DYD7nI9meGN/LpnOqH4/YYifTZ47aNywm1HfCbST1hQqul/rpBByzlALSVXo5tiUkWFNVTpuxMEZb65g90fhY=",
+        "ss1:U1MBARgOFRNuJjgIAAAAAgAAAAIAAAGa11WPIAEBL9Dbe/dwOGWYFoI/Xfa58pYDF2JFWUkkPuKbSYOBVI0AAf4AAAAB2ChpfXykMkgh+QEwyZf7Af3gmpqwtxiDtrRf1U4oZNvyXxGBDeZ3laEXWpYdDzEvs7titR/JhWk/OxjK+NkcHAw=",
+        "ss1:%%%"
+      ],
+      "expect_heads": [],
+      "passed": false,
+      "codes": [
+        "malformed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM"]
+ignore = ["S101", "E501", "C408", "UP006", "UP035", "UP007", "UP037", "UP045"]
+
+[lint.per-file-ignores]
+"python/tests/*" = ["S"]
+"tools/*" = ["S"]
+
+
+[lint.isort]
+known-first-party = ["signedsense"]

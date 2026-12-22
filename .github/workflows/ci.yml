@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e "python[test]" ruff mypy
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Type check
+        run: mypy python/src
+      - name: Test vectors are up to date
+        run: python tools/gen_vectors.py --check
+      - name: Test
+        run: python -m pytest python --cov=signedsense --cov-report=term-missing --cov-fail-under=90
+
+  c-core:
+    name: C core (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libssl-dev cmake
+          python -m pip install -e python
+      - name: Build with sanitizers
+        run: |
+          cmake -S components/signedsense/host_test -B build -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build -j
+      - name: Unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: C logs verify in Python
+        run: tools/cross_check.sh build/ss_gen_log
+
+  fuzz:
+    name: Fuzz the decoder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libssl-dev cmake clang
+          cmake -S components/signedsense/host_test -B build -DCMAKE_C_COMPILER=clang -DSS_FUZZ=ON
+          cmake --build build --target fuzz_decode -j
+      - name: Fuzz for 60 seconds
+        run: |
+          mkdir corpus
+          python3 -c "
+          import json
+          d = json.load(open('spec/test-vectors/vectors.json'))
+          for i, v in enumerate(d['records']):
+              open(f'corpus/v{i}', 'wb').write(bytes.fromhex(v['record']))
+          "
+          build/fuzz_decode -max_total_time=60 -max_len=512 corpus
