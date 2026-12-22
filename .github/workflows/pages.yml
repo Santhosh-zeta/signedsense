@@ -2,7 +2,7 @@ name: Web verifier
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**", "fix/**", "docs/**"]
     paths: ["web/**", "spec/**", ".github/workflows/pages.yml"]
   pull_request:
     paths: ["web/**", "spec/**", ".github/workflows/pages.yml"]
