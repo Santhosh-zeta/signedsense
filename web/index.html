@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignedSense verifier: check that a sensor log was never edited</title>
+  <meta name="description" content="Verify tamper-evident sensor logs signed on the device. Runs entirely in your browser; nothing is uploaded.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d4b'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">Signed<span>Sense</span></a>
+      <nav>
+        <a href="https://github.com/Santhosh-zeta/signedsense/blob/main/docs/SPEC.md">Specification</a>
+        <a href="https://github.com/Santhosh-zeta/signedsense">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Was this sensor log ever edited?</h1>
+      <p class="lede">SignedSense devices sign every reading with a key that never leaves them, and link each reading to the one before. Drop a log here and find out in a second whether any reading was changed, removed or put out of order.</p>
+      <p class="privacy">Everything runs in this page. Your log and keys are never uploaded.</p>
+    </section>
+
+    <section class="inputs" aria-label="Log and keys">
+      <div class="panel" id="log-panel">
+        <div class="panel-head">
+          <h2><span class="step">1</span> The log</h2>
+          <label class="file-btn">Open file<input type="file" id="log-file" accept=".sslog,.txt,.log,.bin,text/plain"></label>
+        </div>
+        <textarea id="log-text" spellcheck="false" placeholder="Drop a file here, or paste a serial capture. Lines starting with ss1: are read; everything else is ignored."></textarea>
+        <div class="samples">
+          <span>No log at hand?</span>
+          <button type="button" class="link" data-sample="fridge-clean">Try a clean fridge log</button>
+          <button type="button" class="link" data-sample="fridge-tampered">Try one with readings removed</button>
+        </div>
+      </div>
+
+      <div class="panel" id="key-panel">
+        <div class="panel-head">
+          <h2><span class="step">2</span> Trusted device keys</h2>
+          <label class="file-btn">Open keyring<input type="file" id="key-file" accept=".json,.pub,.pem,.txt"></label>
+        </div>
+        <div id="key-list" class="key-list" aria-live="polite"><p class="muted">No keys yet. Open a keyring file, or pin a key the log announces below.</p></div>
+        <div id="announced" class="announced" hidden></div>
+        <details class="help">
+          <summary>Why do I need a key?</summary>
+          <p>A signature only means something if you know whose key made it. Each device prints its key fingerprint when it first starts; that fingerprint belongs on the device label. Pin a key only after comparing the two. A key announced inside a log proves nothing by itself, because whoever edited the log could have swapped it.</p>
+        </details>
+        <label class="anchor">Last record digest you saw before (optional)
+          <input id="expect-head" type="text" autocomplete="off" spellcheck="false" placeholder="64 hex characters, catches a log with its end cut off">
+        </label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="verify-btn" class="primary" disabled>Verify log</button>
+      <span id="status" class="muted" aria-live="polite"></span>
+    </div>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div id="verdict" class="verdict"></div>
+      <div id="devices"></div>
+      <div id="chart-wrap" class="chart-wrap" hidden>
+        <div class="chart-head">
+          <h3>Temperature, verified readings only</h3>
+          <div class="legend"><span class="sw band"></span>2 to 8 °C vaccine range <span class="sw gap"></span>missing records</div>
+        </div>
+        <div id="chart"></div>
+      </div>
+      <h3 id="findings-title">Findings</h3>
+      <ul id="findings" class="findings"></ul>
+      <div class="downloads">
+        <button type="button" id="csv-btn">Download verified readings for ColdGuard (CSV)</button>
+        <button type="button" id="json-btn" class="secondary">Download full report (JSON)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>SignedSense is open source under the Apache 2.0 licence. Format: <a href="https://github.com/Santhosh-zeta/signedsense/blob/main/docs/SPEC.md">SignedSense record v1</a>. What a log alone cannot prove is written down in the <a href="https://github.com/Santhosh-zeta/signedsense/blob/main/docs/THREAT_MODEL.md">threat model</a>.</p>
+  </footer>
+</body>
+</html>

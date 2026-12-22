@@ -22,3 +22,5 @@ dependencies.lock
 keyring.json
 node_modules/
 .DS_Store
+!web/samples/*.sslog
+!web/samples/demo-keyring.json

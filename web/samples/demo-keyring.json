@@ -1,0 +1,11 @@
+{
+  "signedsense_keyring": 1,
+  "keys": [
+    {
+      "label": "Demo fridge (simulated)",
+      "key_id": "3cd00a4062f9a840",
+      "fingerprint": "3cd00a4062f9a8409b452c379738befb16f5cf8036fd5fd245889c4977aa1539",
+      "public_key": "BJCoUPNjhoFgbVsXXpQRDi+3erET/ZiUfcuhl1iD8bgkyQI3Gqzq4Bm6vRrQVreds2FIxtyGvG3NbavjX0abOSA="
+    }
+  ]
+}
