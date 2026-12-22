@@ -128,7 +128,7 @@ Version 0.1, December 2026. The format is versioned and the code is tested, but 
 
 ## Contributing
 
-Issues labelled [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue) are a good start, from new sensors in the coldbox example to a Go or Rust verifier. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the [roadmap](ROADMAP.md) shows where the project is going.
+The [starter tasks](docs/STARTER_TASKS.md) and issues labelled [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue) are a good start, from new sensors in the coldbox example to a Go or Rust verifier. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the [roadmap](ROADMAP.md) shows where the project is going.
 
 ## License
 

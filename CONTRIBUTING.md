@@ -5,7 +5,7 @@ Thank you for helping. SignedSense is security software, so the bar is careful r
 ## Ways to help
 
 * **Try it on real hardware** and tell us what broke. Board, ESP-IDF version and a serial capture help most.
-* **Pick an issue.** [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue) issues are scoped to a day or two and say where to start. Comment on the issue before you begin so two people do not build the same thing.
+* **Pick an issue.** [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue) issues and the [starter tasks](docs/STARTER_TASKS.md) are scoped to a day or two and say where to start. Comment on the issue before you begin so two people do not build the same thing.
 * **Review the cryptography or the spec.** A second pair of eyes on [docs/SPEC.md](docs/SPEC.md) and [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) is one of the most useful things you can give.
 * **Write another verifier** (Go, Rust, Kotlin). The test vectors tell you when it is right.
 
