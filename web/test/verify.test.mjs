@@ -1,4 +1,4 @@
-// The browser verifier must agree with the shared test vectors. Run: node --test web/test
+// The browser verifier must agree with the shared test vectors. Run: node --test web/test/*.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";

@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
       - name: Verifier matches the shared test vectors
-        run: node --test web/test
+        run: node --test web/test/*.test.mjs
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

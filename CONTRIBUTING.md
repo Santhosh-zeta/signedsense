@@ -24,7 +24,7 @@ cmake -S components/signedsense/host_test -B build && cmake --build build && cte
 tools/cross_check.sh build/ss_gen_log
 
 # Browser verifier
-node --test web/test
+node --test web/test/*.test.mjs
 
 # Firmware (ESP-IDF 6.0 or newer)
 cd examples/coldbox && idf.py set-target esp32s3 && idf.py build
