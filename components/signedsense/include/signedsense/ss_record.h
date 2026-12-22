@@ -96,7 +96,8 @@ ss_err_t ss_record_encode_body(const ss_record_t *rec, uint8_t *out, size_t cap,
 /* digest = SHA-256("SignedSense record v1\0" || body). */
 void ss_record_digest(const uint8_t *body, size_t body_len, uint8_t digest[SS_DIGEST_LEN]);
 
-/* Parse one record. Rejects anything that is not exactly one canonical v1 record. */
+/* Parse one record. Rejects anything that is not exactly one canonical v1 record
+ * using SS_ALG_ECDSA_P256_SHA256, the only algorithm this library signs with. */
 ss_err_t ss_record_decode(const uint8_t *data, size_t len, ss_record_t *rec, uint8_t signature[SS_SIG_LEN]);
 
 /* key_id = first 8 bytes of SHA-256(public key). The key must be 65-byte uncompressed SEC1. */

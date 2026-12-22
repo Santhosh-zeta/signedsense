@@ -91,7 +91,8 @@ ss_err_t ss_record_decode(const uint8_t *data, size_t len, ss_record_t *rec, uin
     if (data == NULL || rec == NULL) {
         return SS_ERR_ARG;
     }
-    if (len < SS_RECORD_LEN(0) || data[0] != 'S' || data[1] != 'S' || data[2] != SS_VERSION) {
+    if (len < SS_RECORD_LEN(0) || data[0] != 'S' || data[1] != 'S' || data[2] != SS_VERSION ||
+        data[3] != SS_ALG_ECDSA_P256_SHA256) {
         return SS_ERR_FORMAT;
     }
     uint8_t count = data[29];

@@ -138,6 +138,9 @@ static void test_decode_rejects(void)
     m[2] = 2;
     CHECK(ss_record_decode(m, n, &r, NULL) == SS_ERR_FORMAT);
     memcpy(m, raw, n);
+    m[3] = 0xF6; /* unknown signature algorithm */
+    CHECK(ss_record_decode(m, n, &r, NULL) == SS_ERR_FORMAT);
+    memcpy(m, raw, n);
     m[28] |= 0x10;
     CHECK(ss_record_decode(m, n, &r, NULL) == SS_ERR_FORMAT);
     memcpy(m, raw, n);
