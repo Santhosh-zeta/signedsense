@@ -1,0 +1,25 @@
+name: Hardware test report
+description: Tell us how SignedSense ran on your board
+labels: ["hardware"]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and chip
+      placeholder: "ESP32-S3-DevKitC-1 with an Adafruit ATECC608 breakout"
+    validations:
+      required: true
+  - type: input
+    id: idf
+    attributes:
+      label: ESP-IDF version and example
+      placeholder: "v6.1.1, examples/coldbox_atecc608"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: How long it ran, whether the capture verified, anything odd. Attach a capture if it holds nothing private.
+    validations:
+      required: true

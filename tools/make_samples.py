@@ -35,7 +35,7 @@ def main() -> None:
     lines = [encode_line(r) for r in records]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "fridge-clean.sslog").write_text("\n".join(header + lines) + "\n")
-    # The tampered copy hides the hottest part of the power cut, as someone covering up an excursion would.
+    # The tampered copy hides the two hottest hours of the power cut, as someone covering up an excursion would.
     temps = [r.readings[0].mantissa for r in records]
     hottest = temps.index(max(temps))
     cut = lines[: hottest - 6] + lines[hottest + 6 :]

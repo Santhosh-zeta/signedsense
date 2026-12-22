@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use SignedSense in research, please cite it."
+title: "SignedSense: tamper-evident sensor readings signed on the device"
+authors:
+  - family-names: "V"
+    given-names: "Santhosh"
+repository-code: "https://github.com/Santhosh-zeta/signedsense"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-23
+keywords: [iot, esp32, tamper-evident, cold-chain, data provenance, ecdsa]

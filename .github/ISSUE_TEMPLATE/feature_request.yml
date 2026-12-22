@@ -1,0 +1,20 @@
+name: Idea or feature
+description: Suggest something SignedSense should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you suggest?
+  - type: checkboxes
+    id: spec
+    attributes:
+      label: Format
+      options:
+        - label: This changes the record format or what the verifier reports (it needs a spec change first)
