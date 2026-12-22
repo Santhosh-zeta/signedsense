@@ -35,6 +35,8 @@ function svg(tag, attrs = {}) {
   return n;
 }
 
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
 const fmtTime = (ms) =>
   ms ? new Date(ms).toISOString().replace("T", " ").replace(/:\d\d\.\d+Z$/, " UTC") : "no time";
 
@@ -168,7 +170,7 @@ async function run() {
   const entries = readLog(state.logBytes || state.logText, state.logName);
   const report = await verify(entries, state.keys, head ? [head] : []);
   state.report = report;
-  $("status").textContent = `${entries.length} record(s) read.`;
+  $("status").textContent = `${plural(entries.length, "record")} read.`;
   render(report);
 }
 
@@ -185,10 +187,10 @@ function render(report) {
     detail = "Nothing in this input starts with ss1:. Check that you captured the device's serial output.";
   } else if (report.passed) {
     title = "No tampering found";
-    detail = `Every reading carries a valid signature from a pinned device, and none is missing or out of order.${warnings.length ? ` ${warnings.length} warning(s) below are worth reading.` : ""}`;
+    detail = `Every reading carries a valid signature from a pinned device, and none is missing or out of order.${warnings.length ? ` ${warnings.length === 1 ? "One warning below is" : `${warnings.length} warnings below are`} worth reading.` : ""}`;
   } else {
     title = "Do not trust this log";
-    detail = `${errors.length} problem(s) found. ${errors[0].message.replace(/^./, (c) => c.toUpperCase())}.`;
+    detail = `${plural(errors.length, "problem")} found. ${errors[0].message.replace(/^./, (c) => c.toUpperCase())}.`;
   }
   v.replaceChildren(
     el("div", { class: "mark", "aria-hidden": "true" }, report.passed && report.entries ? "✓" : "✕"),
