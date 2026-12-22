@@ -1,0 +1,21 @@
+menu "SignedSense ATECC608"
+
+    config SIGNEDSENSE_ATECC608_I2C_ADDRESS
+        hex "ATECC608 I2C address (8-bit form)"
+        default 0x6A
+        help
+            0x6A for Trust&GO (ATECC608B-TNGTLS), 0x6C for TrustFLEX,
+            0xC0 for a blank ATECC608 that you provisioned yourself.
+            This is the 8-bit form used by CryptoAuthLib (7-bit address
+            shifted left by one).
+
+    config SIGNEDSENSE_ATECC608_KEY_SLOT
+        int "Private key slot"
+        range 0 15
+        default 0
+        help
+            Slot 0 holds the factory-generated device key on Trust&GO and
+            TrustFLEX parts. The key is made inside the chip and can never be
+            read out.
+
+endmenu

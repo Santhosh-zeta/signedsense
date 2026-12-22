@@ -1,0 +1,3 @@
+CONFIG_COLDBOX_INTERVAL_S=60
+# The software signer is not needed when the key is in the ATECC608.
+CONFIG_SIGNEDSENSE_SOFT_SIGNER=n

@@ -1,0 +1,49 @@
+menu "Coldbox example"
+
+    config COLDBOX_INTERVAL_S
+        int "Seconds between readings"
+        range 1 86400
+        default 60
+
+    choice COLDBOX_SENSOR
+        prompt "Temperature source"
+        default COLDBOX_SENSOR_SIMULATED
+
+        config COLDBOX_SENSOR_SIMULATED
+            bool "Simulated vaccine fridge"
+            help
+                A fridge cycling around 5 C, with an optional excursion, so the
+                example works on a bare board.
+
+        config COLDBOX_SENSOR_CHIP
+            bool "The chip's internal temperature sensor"
+            depends on SOC_TEMP_SENSOR_SUPPORTED
+            help
+                Reads the die temperature. It runs warmer than the air but
+                shows real readings being signed.
+    endchoice
+
+    config COLDBOX_SIM_EXCURSION
+        bool "Simulate a power cut in the fridge"
+        depends on COLDBOX_SENSOR_SIMULATED
+        default y
+        help
+            From reading 60 to reading 120 the simulated fridge warms towards
+            25 C and then recovers, so ColdGuard has something to analyse.
+
+    config COLDBOX_WIFI_SSID
+        string "Wi-Fi SSID for time sync (empty: no Wi-Fi)"
+        default ""
+        help
+            With Wi-Fi the device sets its clock by NTP and marks records as
+            TIME_SYNCED. Without it, records carry time 0 or an unsynced clock.
+
+    config COLDBOX_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config COLDBOX_NTP_SERVER
+        string "NTP server"
+        default "pool.ntp.org"
+
+endmenu

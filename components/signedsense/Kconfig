@@ -1,0 +1,21 @@
+menu "SignedSense"
+
+    config SIGNEDSENSE_NVS_NAMESPACE
+        string "NVS namespace for the chain state"
+        default "signedsense"
+        help
+            The boot counter, sequence counter and last digest are kept here.
+            Erasing this namespace starts a new chain, which verifiers report
+            as a chain restart.
+
+    config SIGNEDSENSE_SOFT_SIGNER
+        bool "Build the software signer (key kept in NVS)"
+        default y
+        help
+            Keeps a P-256 private key in NVS and signs with PSA Crypto.
+            Anyone who can read the flash can copy this key, so use it for
+            development, or only together with flash encryption and NVS
+            encryption. For devices in the field use a secure element such as
+            the ATECC608 (component signedsense_atecc608).
+
+endmenu

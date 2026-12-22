@@ -1,0 +1,17 @@
+version: "0.1.0"
+description: "SignedSense: tamper-evident sensor readings, signed and chained on the device"
+url: "https://github.com/Santhosh-zeta/signedsense"
+repository: "https://github.com/Santhosh-zeta/signedsense.git"
+documentation: "https://github.com/Santhosh-zeta/signedsense/blob/main/docs/SPEC.md"
+issues: "https://github.com/Santhosh-zeta/signedsense/issues"
+license: "Apache-2.0"
+tags:
+  - security
+  - signing
+  - sensor
+  - cold-chain
+dependencies:
+  idf: ">=6.0"
+files:
+  exclude:
+    - "host_test/**"

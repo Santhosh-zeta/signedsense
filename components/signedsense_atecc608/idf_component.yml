@@ -1,0 +1,7 @@
+version: "0.1.0"
+description: "SignedSense signer for the Microchip ATECC608 secure element: the key never leaves the chip"
+url: "https://github.com/Santhosh-zeta/signedsense"
+license: "Apache-2.0"
+dependencies:
+  idf: ">=6.0"
+  espressif/esp-cryptoauthlib: ">=3.4"

@@ -1,0 +1,47 @@
+name: Firmware
+
+on:
+  push:
+    branches: [main]
+    paths: ["components/**", "examples/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["components/**", "examples/**", ".github/workflows/firmware.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.example }} / ${{ matrix.target }} / IDF ${{ matrix.idf }}${{ matrix.variant && format(' / {0}', matrix.variant) || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: [v6.0.3, v6.1.1]
+        target: [esp32, esp32s3, esp32c3, esp32c6]
+        example: [coldbox, coldbox_atecc608]
+        variant: [""]
+        include:
+          # Chip temperature sensor and Wi-Fi time sync, on chips that have the sensor.
+          - { idf: v6.1.1, target: esp32s3, example: coldbox, variant: chip_wifi }
+          - { idf: v6.1.1, target: esp32c3, example: coldbox, variant: chip_wifi }
+          - { idf: v6.1.1, target: esp32c6, example: coldbox, variant: chip_wifi }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        uses: espressif/esp-idf-ci-action@e6f5c74232b1ccd4c97ed641f1e48553853f1fd5 # v1.2.0
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: ${{ matrix.target }}
+          path: examples/${{ matrix.example }}
+          command: >-
+            idf.py -B build_${{ matrix.target }}${{ matrix.variant && format('_{0}', matrix.variant) || '' }}
+            -D SDKCONFIG=build_${{ matrix.target }}${{ matrix.variant && format('_{0}', matrix.variant) || '' }}/sdkconfig
+            -D SDKCONFIG_DEFAULTS="sdkconfig.defaults${{ matrix.variant && format(';sdkconfig.ci.{0}', matrix.variant) || '' }}"
+            build
