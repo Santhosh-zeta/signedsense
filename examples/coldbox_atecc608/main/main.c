@@ -1,6 +1,6 @@
 /*
  * Coldbox with the key inside an ATECC608 secure element.
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #include "coldbox_app.h"
 #include "esp_err.h"

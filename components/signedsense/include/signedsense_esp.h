@@ -2,7 +2,7 @@
  * ESP-IDF ports for SignedSense: an NVS chain-state store and a software signer.
  * The ATECC608 signer lives in the separate component signedsense_atecc608.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 

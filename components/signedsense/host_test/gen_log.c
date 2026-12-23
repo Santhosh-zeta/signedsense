@@ -1,7 +1,7 @@
 /*
  * Writes a log made by the C logger, for the cross-implementation test:
  * the Python verifier must accept it. Usage: ss_gen_log OUT_FILE [records] [reboot_every]
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #include <stdio.h>
 #include <stdlib.h>

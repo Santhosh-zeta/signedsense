@@ -3,7 +3,7 @@
  * minute, so speed does not matter and a self-contained hash keeps the core
  * free of crypto-library version churn.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 

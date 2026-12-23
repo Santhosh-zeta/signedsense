@@ -3,7 +3,7 @@
  * Each record is printed as an "ss1:" line; capture the serial output and run
  *   signedsense verify capture.txt -k keyring.json
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #include <stdio.h>
 #include <stdlib.h>

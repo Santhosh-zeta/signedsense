@@ -4,7 +4,7 @@
  * Portable C99: no heap, no platform headers. Used by the ESP-IDF component
  * and by the host tests.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 

@@ -6,7 +6,7 @@
  * lives) and a store (where the chain state persists). Ports for ESP-IDF are in
  * signedsense_esp.h.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 

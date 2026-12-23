@@ -1,5 +1,5 @@
 // SignedSense web verifier. All work happens in this page.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import {
   coldguardCsv,
   decimal,

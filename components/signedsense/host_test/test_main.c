@@ -1,4 +1,4 @@
-/* Host tests for the portable SignedSense core. SPDX-License-Identifier: Apache-2.0 */
+/* Host tests for the portable SignedSense core. SPDX-License-Identifier: MIT */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

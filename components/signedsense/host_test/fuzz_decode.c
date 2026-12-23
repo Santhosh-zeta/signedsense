@@ -1,4 +1,4 @@
-/* libFuzzer target for the record decoder. SPDX-License-Identifier: Apache-2.0 */
+/* libFuzzer target for the record decoder. SPDX-License-Identifier: MIT */
 #include <stdint.h>
 #include <string.h>
 

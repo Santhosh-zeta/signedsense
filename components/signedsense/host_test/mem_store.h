@@ -1,4 +1,4 @@
-/* In-memory chain state store with failure injection, for tests. SPDX-License-Identifier: Apache-2.0 */
+/* In-memory chain state store with failure injection, for tests. SPDX-License-Identifier: MIT */
 #pragma once
 #include "signedsense/ss_logger.h"
 

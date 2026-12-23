@@ -4,7 +4,7 @@ url: "https://github.com/Santhosh-zeta/signedsense"
 repository: "https://github.com/Santhosh-zeta/signedsense.git"
 documentation: "https://github.com/Santhosh-zeta/signedsense/blob/main/docs/SPEC.md"
 issues: "https://github.com/Santhosh-zeta/signedsense/issues"
-license: "Apache-2.0"
+license: "MIT"
 tags:
   - security
   - signing

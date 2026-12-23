@@ -1,4 +1,4 @@
-/* Test-only signer backed by OpenSSL. Never on a device. SPDX-License-Identifier: Apache-2.0 */
+/* Test-only signer backed by OpenSSL. Never on a device. SPDX-License-Identifier: MIT */
 #pragma once
 #include <openssl/evp.h>
 

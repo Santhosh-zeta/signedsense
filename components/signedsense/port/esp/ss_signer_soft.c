@@ -2,7 +2,7 @@
  * Software signer: a P-256 key in NVS, used through PSA Crypto.
  * Development only unless flash encryption and NVS encryption protect it.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #include <string.h>
 

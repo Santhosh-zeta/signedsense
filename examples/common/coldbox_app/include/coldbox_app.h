@@ -1,4 +1,4 @@
-/* Shared logic of the coldbox examples. SPDX-License-Identifier: Apache-2.0 */
+/* Shared logic of the coldbox examples. SPDX-License-Identifier: MIT */
 #pragma once
 
 #include <stdbool.h>

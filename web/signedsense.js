@@ -1,6 +1,6 @@
 // SignedSense verifier for browsers and Node 20+. Same rules as the Python
 // verifier (docs/SPEC.md section 7); nothing here sends data anywhere.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 const subtle = globalThis.crypto.subtle;
 const enc = new TextEncoder();

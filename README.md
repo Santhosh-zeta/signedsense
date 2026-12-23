@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Santhosh-zeta/signedsense/actions/workflows/ci.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/ci.yml)
 [![Firmware](https://github.com/Santhosh-zeta/signedsense/actions/workflows/firmware.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/firmware.yml)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-0b5d4b.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![CodeQL](https://github.com/Santhosh-zeta/signedsense/actions/workflows/codeql.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/codeql.yml)
 [![Good first issues](https://img.shields.io/github/issues/Santhosh-zeta/signedsense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2ea44f.svg)](CONTRIBUTING.md)
@@ -167,4 +167,4 @@ If you use SignedSense in research, GitHub's "Cite this repository" button gives
 
 ## License
 
-[Apache 2.0](LICENSE). Copyright 2026 Santhosh V.
+[MIT](LICENSE). Copyright 2026 Santhosh V.

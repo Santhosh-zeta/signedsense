@@ -3,7 +3,7 @@
  * The private key is generated inside the chip and cannot be read out, so a
  * copied flash image cannot be used to forge records.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 

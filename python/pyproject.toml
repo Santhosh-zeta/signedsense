@@ -7,7 +7,7 @@ name = "signedsense"
 version = "0.1.0"
 description = "Verify tamper-evident sensor logs signed on the device"
 readme = "README.md"
-license = "Apache-2.0"
+license = "MIT"
 authors = [{ name = "Santhosh V" }]
 requires-python = ">=3.10"
 dependencies = ["cryptography>=42"]
