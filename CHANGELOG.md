@@ -12,3 +12,4 @@ First version.
 * Coldbox example firmwares for ESP32, ESP32-S3, ESP32-C3 and ESP32-C6.
 * Browser verifier with a temperature chart and ColdGuard export.
 * Shared test vectors, fuzzing of the C decoder, and CI for every part.
+* Contributor guides: support page, full code of conduct, a documentation issue form, triage labels, wider code owners and an editorconfig.

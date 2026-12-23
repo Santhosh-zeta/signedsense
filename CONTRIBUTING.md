@@ -2,6 +2,8 @@
 
 Thank you for helping. SignedSense is security software, so the bar is careful rather than fast: a small, well-tested change is worth more than a large one.
 
+New to open source? You are welcome here. Pick a [starter task](docs/STARTER_TASKS.md), say hello on its issue, and ask anything in [Discussions](https://github.com/Santhosh-zeta/signedsense/discussions). Nobody expects a perfect first pull request.
+
 ## Ways to help
 
 * **Try it on real hardware** and tell us what broke. Board, ESP-IDF version and a serial capture help most.
@@ -37,6 +39,17 @@ cd examples/coldbox && idf.py set-target esp32s3 && idf.py build
 * **No new dependencies without a reason.** The C core has none, the Python package has one (`cryptography`), the web verifier has none. Please keep it that way.
 * **Tests with every change.** Bugs get a test that fails before the fix.
 * **Keep secrets out.** Never commit a real device key, keyring or capture from a deployed device. The keys in `spec/` and `web/samples/` are published test keys.
+
+## Your first pull request, step by step
+
+1. Comment on the issue you want to take, so it can be assigned to you.
+2. Fork the repository and create a branch named for the change (`feat/ds18b20`, `fix/verify-gap-count`, `docs/hardware-wiring`).
+3. Make the change with tests, and run the checks for the parts you touched (see "Setting up").
+4. Write commit messages that say what the change does, in the imperative: "Read a DS18B20 probe in coldbox", not "changes".
+5. Open the pull request, fill in the template and link the issue ("Closes #12").
+6. A maintainer reviews within a few days. Review comments are about the code, never about you; a few rounds of changes are normal.
+
+Every merged contribution is credited in the release notes, and the README shows everyone who has contributed.
 
 ## Pull requests
 

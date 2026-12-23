@@ -1,6 +1,6 @@
 name: Idea or feature
 description: Suggest something SignedSense should do
-labels: ["enhancement"]
+labels: ["enhancement", "needs-triage"]
 body:
   - type: textarea
     id: problem

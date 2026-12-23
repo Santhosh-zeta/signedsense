@@ -1,1 +1,11 @@
+# Every change is reviewed by the maintainer.
 * @Santhosh-zeta
+
+# The format, the signing core and the verifiers get extra care.
+/docs/SPEC.md          @Santhosh-zeta
+/docs/THREAT_MODEL.md  @Santhosh-zeta
+/spec/                 @Santhosh-zeta
+/components/           @Santhosh-zeta
+/python/src/signedsense/verify.py  @Santhosh-zeta
+/web/signedsense.js    @Santhosh-zeta
+/.github/workflows/    @Santhosh-zeta

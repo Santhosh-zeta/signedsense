@@ -1,6 +1,6 @@
 name: Hardware test report
 description: Tell us how SignedSense ran on your board
-labels: ["hardware"]
+labels: ["hardware", "needs-triage"]
 body:
   - type: input
     id: board

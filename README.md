@@ -7,7 +7,9 @@
 [![CI](https://github.com/Santhosh-zeta/signedsense/actions/workflows/ci.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/ci.yml)
 [![Firmware](https://github.com/Santhosh-zeta/signedsense/actions/workflows/firmware.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/firmware.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-0b5d4b.svg)](LICENSE)
+[![CodeQL](https://github.com/Santhosh-zeta/signedsense/actions/workflows/codeql.yml/badge.svg)](https://github.com/Santhosh-zeta/signedsense/actions/workflows/codeql.yml)
 [![Good first issues](https://img.shields.io/github/issues/Santhosh-zeta/signedsense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2ea44f.svg)](CONTRIBUTING.md)
 
 [Try the verifier in your browser](https://signedsense.vercel.app) · [Specification](docs/SPEC.md) · [Threat model](docs/THREAT_MODEL.md) · [Hardware](docs/HARDWARE.md) · [Contributing](CONTRIBUTING.md)
 
@@ -35,6 +37,17 @@ flowchart LR
 1. **Signed at the source.** The device signs every record with a private key that never leaves it. The key lives in a secure element, so even someone holding the board cannot copy it.
 2. **Chained.** Each record carries a counter and the hash of the record before it. Deleting, reordering or inserting a record breaks the chain in a way the verifier can point to.
 3. **Checked by anyone.** The verifier needs only the device's public key, pinned once from the device label. It does not trust the network, the server or whoever hands over the log.
+
+How the chain catches a deleted record:
+
+```mermaid
+flowchart LR
+    R1["record 41<br/>boot 4, seq 41<br/>4.3 °C<br/>signed"] --> R2["record 42<br/>prev = hash(41)<br/>4.4 °C<br/>signed"]
+    R2 --> R3["record 43<br/>prev = hash(42)<br/>9.8 °C<br/>signed"]
+    R3 --> R4["record 44<br/>prev = hash(43)<br/>4.5 °C<br/>signed"]
+    R3 -. "someone deletes 43<br/>to hide the warm spell" .-> X(("verifier"))
+    X --> F["missing_records:<br/>seq jumps from 42 to 44,<br/>and 44 links to a hash<br/>no record in the log has"]
+```
 
 A record is 126 bytes plus 8 per reading, small enough for LoRa or a serial line. The full format is in [docs/SPEC.md](docs/SPEC.md).
 
@@ -128,7 +141,29 @@ Version 0.1, December 2026. The format is versioned and the code is tested, but 
 
 ## Contributing
 
-The [starter tasks](docs/STARTER_TASKS.md) and issues labelled [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue) are a good start, from new sensors in the coldbox example to a Go or Rust verifier. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the [roadmap](ROADMAP.md) shows where the project is going.
+SignedSense is young, and this is the best time to shape it. You do not need to be a cryptographer:
+
+* Pick a [starter task](docs/STARTER_TASKS.md) or an issue labelled [good first issue](https://github.com/Santhosh-zeta/signedsense/labels/good%20first%20issue), from new sensors in the coldbox example to a Go or Rust verifier.
+* Run the firmware on a real board and file a hardware test report.
+* Review [the spec](docs/SPEC.md) and [the threat model](docs/THREAT_MODEL.md); a second pair of eyes is one of the most useful things you can give.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the [roadmap](ROADMAP.md) shows where the project is going. Questions and ideas go to [Discussions](https://github.com/Santhosh-zeta/signedsense/discussions), and [SUPPORT.md](SUPPORT.md) says where everything else goes.
+
+### Contributors
+
+<a href="https://github.com/Santhosh-zeta/signedsense/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Santhosh-zeta/signedsense" alt="Contributors to SignedSense" />
+</a>
+
+### Star history
+
+<a href="https://star-history.com/#Santhosh-zeta/signedsense&Date">
+  <img src="https://api.star-history.com/svg?repos=Santhosh-zeta/signedsense&type=Date" alt="SignedSense star history" width="600" />
+</a>
+
+## Citing SignedSense
+
+If you use SignedSense in research, GitHub's "Cite this repository" button gives you a ready citation from [CITATION.cff](CITATION.cff).
 
 ## License
 
